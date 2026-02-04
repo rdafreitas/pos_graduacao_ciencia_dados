@@ -41,10 +41,49 @@ sns.heatmap(iris_df.corr(), annot=True, cmap='coolware')
 plt.title('Mapa de Calor da Correlação entre Características')
 plt.show()
 
-#5. Treinamento do Dataset Iris
-#%% 5.1. Importação do Dataset (refazendo para não rodar acima)
+#5. Treinamento do Dataset Iris (não indicado = usando categorias)
+#%% 5.1. Importando o Dataset (refazendo para não rodar acima)
 from sklearn.datasets import load_iris
 iris = load_iris()
 
 #%% 5.2. Pré-processamento: Divisão em treino e teste
-from sklearn
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(iris.data, iris.target, test_size=0.3)
+
+#%% 5.3. Regressão Linear
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+#%% 5.4. Visualização do ML
+import matplotlib.pyplot as plt
+
+# Visual de Dispersão 
+predictions = model.predict(X_test)
+plt.scatter(y_test, predictions)
+plt.xlabel("Valores Reais")
+plt.ylabel("Predições")
+plt.title("Regressão Linear - Predições vs Realidade")
+plt.show()
+
+#%% 5.5 Ajuste da Regressão Linear usando números)
+import matplotlib.pyplot as plt
+from sklearn import datasets
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+#%% 5.5.1. Tratamento do Dataset para o Treinamento
+iris = datasets.load_iris()
+X = iris.data[:, 0]
+Y = iris.data[:, 1]
+X = X.reshape(-1, 1) #Redimensionar X para 2D (necessário para scikit-learn)
+
+#%% 5.5.2. Visualização do Treinamento
+plt.scatter(X, Y, color='blue')
+plt.plot(X, Y_fit, color='red', linewidth=2)
+plt.xlabel('Sepal length (cm)')
+plt.yabel('Sepal width (cm)')
+plt.title('Regressão Linear - Sepal Length vs Sepal Width')
+plt.show()
+
+
